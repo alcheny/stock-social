@@ -43,7 +43,7 @@ jobs:
           ref: main
       - id: base # every new build starts from this exact commit, and Publish checks it does
         run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
       - id: next
@@ -91,7 +91,7 @@ jobs:
           path: work
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
       - name: Prepare branch and task
@@ -167,7 +167,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/loop" && tar -xzf "$RUNNER_TEMP/prep/loop.tgz" -C "$RUNNER_TEMP/loop"
           echo "LOOP_DIR=$RUNNER_TEMP/loop" >> "$GITHUB_ENV"
           node -e 'const p = require("./.autopilot/prep.json"); console.log("branch=" + p.branch + "\nbase_sha=" + p.base + "\nbase=" + p.baseRef)' >> "$GITHUB_OUTPUT"
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: npm
@@ -250,7 +250,7 @@ jobs:
           ref: main
           path: loop
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
       - name: Find this leg's hand-off # the artifact ID upload-artifact logged in this leg's own job, never just a name
